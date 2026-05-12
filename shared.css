@@ -1,0 +1,105 @@
+/* =============================================
+   SHARED.CSS — Variables globales y reset base
+   Estilo CineStream (Netflix-inspired)
+   ============================================= */
+
+:root {
+  --c-bg:         #0a0a0f;
+  --c-surface:    #111118;
+  --c-surface2:   #1a1a24;
+  --c-border:     rgba(255,255,255,0.08);
+  --c-red:        #e50914;
+  --c-red-hover:  #f40d1b;
+  --c-gold:       #f5c518;
+  --c-text:       #e8e8f0;
+  --c-muted:      #8888a0;
+  --c-white:      #ffffff;
+
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'Outfit', sans-serif;
+
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+
+  --shadow-card: 0 8px 40px rgba(0,0,0,0.6);
+  --shadow-red:  0 0 30px rgba(229,9,20,0.3);
+
+  --nav-height: 64px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+input {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Logo compartido */
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  color: var(--c-white);
+  user-select: none;
+}
+.logo span {
+  color: var(--c-red);
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--c-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-red);
+  border-radius: 3px;
+}

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineStream — Películas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="stylesheet" href="movies.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-left">
+      <div class="logo">CINE<span>STREAM</span></div>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Inicio</a></li>
+        <li><a href="#">Series</a></li>
+        <li><a href="#">Películas</a></li>
+        <li><a href="#">Novedades</a></li>
+        <li><a href="#">Mi lista</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <button class="nav-icon" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+      <button class="nav-icon" aria-label="Notificaciones">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </button>
+      <div class="avatar">JD</div>
+    </div>
+  </nav>
+
+  <!-- BANNER HERO con carrusel automático -->
+  <section class="hero-banner" id="heroBanner">
+    <!-- Slides -->
+    <div class="hero-slides" id="heroSlides">
+
+      <div class="hero-slide active" style="--bg: url('https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=1600&q=80')">
+        <div class="hero-content">
+          <div class="hero-badge">🔥 TENDENCIA #1</div>
+          <h1 class="hero-title">Dune: Parte Dos</h1>
+          <p class="hero-desc">El destino de Arrakis y del universo conocido reposa sobre los hombros de Paul Atreides mientras lidera la rebelión Fremen.</p>
+          <div class="hero-meta">
+            <span class="rating">⭐ 8.8</span>
+            <span class="year">2024</span>
+            <span class="duration">166 min</span>
+            <span class="genre">Sci-Fi · Épica</span>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-play">▶ Reproducir</button>
+            <button class="btn-info">ℹ Más info</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide" style="--bg: url('https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=1600&q=80')">
+        <div class="hero-content">
+          <div class="hero-badge">✨ NUEVO</div>
+          <h1 class="hero-title">Blade Runner 2099</h1>
+          <p class="hero-desc">En un Los Ángeles del futuro, una nueva generación de Blade Runners caza a los últimos replicantes rebeldes entre rascacielos de neón.</p>
+          <div class="hero-meta">
+            <span class="rating">⭐ 9.1</span>
+            <span class="year">2025</span>
+            <span class="duration">148 min</span>
+            <span class="genre">Noir · Ciencia Ficción</span>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-play">▶ Reproducir</button>
+            <button class="btn-info">ℹ Más info</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide" style="--bg: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600&q=80')">
+        <div class="hero-content">
+          <div class="hero-badge">🎬 EXCLUSIVA</div>
+          <h1 class="hero-title">El Gran Teatro</h1>
+          <p class="hero-desc">Una actriz de teatro descubre que su vida entera ha sido guionizada. Un drama absurdo sobre identidad, arte y el precio de la fama.</p>
+          <div class="hero-meta">
+            <span class="rating">⭐ 8.4</span>
+            <span class="year">2025</span>
+            <span class="duration">112 min</span>
+            <span class="genre">Drama · Thriller</span>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-play">▶ Reproducir</button>
+            <button class="btn-info">ℹ Más info</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide" style="--bg: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1600&q=80')">
+        <div class="hero-content">
+          <div class="hero-badge">🏆 PREMIADA</div>
+          <h1 class="hero-title">Zona Oscura</h1>
+          <p class="hero-desc">Ganadora de 4 premios internacionales. Una inspectora de policía investiga una serie de crímenes imposibles en una ciudad que no duerme.</p>
+          <div class="hero-meta">
+            <span class="rating">⭐ 9.3</span>
+            <span class="year">2024</span>
+            <span class="duration">134 min</span>
+            <span class="genre">Crimen · Misterio</span>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-play">▶ Reproducir</button>
+            <button class="btn-info">ℹ Más info</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Controles del carrusel -->
+    <div class="hero-controls">
+      <button class="hero-prev" id="heroPrev" aria-label="Anterior">‹</button>
+      <div class="hero-dots" id="heroDots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <button class="hero-next" id="heroNext" aria-label="Siguiente">›</button>
+    </div>
+
+    <!-- Barra de progreso automática -->
+    <div class="hero-progress" id="heroProgress"></div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="content-main">
+
+    <!-- Sección: Novedades (carrusel horizontal) -->
+    <section class="movie-section">
+      <h2 class="section-title">🆕 Novedades</h2>
+      <div class="carousel-wrapper">
+        <button class="carousel-btn prev" aria-label="Anterior">‹</button>
+        <div class="movies-row" id="row-novedades">
+          <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>Noche Eterna</h3>
+              <div class="card-meta">2025 · Terror</div>
+              <button class="card-play">▶</button>
+            </div>
+            <div class="card-badge new">NUEVO</div>
+          </div>
+          <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>Horizonte Rojo</h3>
+              <div class="card-meta">2025 · Acción</div>
+              <button class="card-play">▶</button>
+            </div>
+            <div class="card-badge new">NUEVO</div>
+          </div>
+          <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>Neón Salvaje</h3>
+              <div class="card-meta">2025 · Thriller</div>
+              <button class="card-play">▶</button>
+            </div>
+          </div>
+          <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>La Última Danza</h3>
+              <div class="card-meta">2024 · Drama</div>
+              <button class="card-play">▶</button>
+            </div>
+          </div>
+          <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>El Espejo</h3>
+              <div class="card-meta">2025 · Misterio</div>
+              <button class="card-play">▶</button>
+            </div>
+            <div class="card-badge new">NUEVO</div>
+          </div>
+          <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>Sombra y Luz</h3>
+              <div class="card-meta">2025 · Drama</div>
+              <button class="card-play">▶</button>
+            </div>
+          </div>
+          <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>Velocidad Máxima</h3>
+              <div class="card-meta">2025 · Acción</div>
+              <button class="card-play">▶</button>
+            </div>
+            <div class="card-badge new">NUEVO</div>
+          </div>
+        </div>
+        <button class="carousel-btn next" aria-label="Siguiente">›</button>
+      </div>
+    </section>
+
+    <!-- Sección: Más populares -->
+    <section class="movie-section">
+      <h2 class="section-title">🔥 Más populares</h2>
+      <div class="carousel-wrapper">
+        <button class="carousel-btn prev" aria-label="Anterior">‹</button>
+        <div class="movies-row" id="row-populares">
+          <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>Dune Parte Dos</h3>
+              <div class="card-meta">2024 · Épica</div>
+              <button class="card-play">▶</button>
+            </div>
+            <div class="card-badge top">TOP 1</div>
+          </div>
+          <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>Zona Oscura</h3>
+              <div class="card-meta">2024 · Crimen</div>
+              <button class="card-play">▶</button>
+            </div>
+            <div class="card-badge top">TOP 2</div>
+          </div>
+          <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>El Código</h3>
+              <div class="card-meta">2024 · Thriller</div>
+              <button class="card-play">▶</button>
+            </div>
+            <div class="card-badge top">TOP 3</div>
+          </div>
+          <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>Marea Roja</h3>
+              <div class="card-meta">2024 · Suspenso</div>
+              <button class="card-play">▶</button>
+            </div>
+          </div>
+          <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>Fractura</h3>
+              <div class="card-meta">2024 · Drama</div>
+              <button class="card-play">▶</button>
+            </div>
+          </div>
+          <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1605106702734-205df224ecce?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>Glaciar</h3>
+              <div class="card-meta">2024 · Aventura</div>
+              <button class="card-play">▶</button>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-btn next" aria-label="Siguiente">›</button>
+      </div>
+    </section>
+
+    <!-- Sección: Continúa viendo -->
+    <section class="movie-section">
+      <h2 class="section-title">▶ Continúa viendo</h2>
+      <div class="carousel-wrapper">
+        <button class="carousel-btn prev" aria-label="Anterior">‹</button>
+        <div class="movies-row">
+          <div class="movie-card progress-card">
+            <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>La Frontera</h3>
+              <div class="card-meta">Episodio 4 · 24 min restantes</div>
+              <button class="card-play">▶</button>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
+          </div>
+          <div class="movie-card progress-card">
+            <img src="https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>Invierno Nuclear</h3>
+              <div class="card-meta">1h 12min restantes</div>
+              <button class="card-play">▶</button>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
+          </div>
+          <div class="movie-card progress-card">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>Caída Libre</h3>
+              <div class="card-meta">48 min restantes</div>
+              <button class="card-play">▶</button>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:55%"></div></div>
+          </div>
+          <div class="movie-card progress-card">
+            <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>Episodio Oscuro</h3>
+              <div class="card-meta">Episodio 2 · 38 min restantes</div>
+              <button class="card-play">▶</button>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+          </div>
+          <div class="movie-card progress-card">
+            <img src="https://images.unsplash.com/photo-1596727147705-61a532a659bd?w=300&q=80" alt="Película"/>
+            <div class="card-overlay">
+              <h3>Punto de Quiebre</h3>
+              <div class="card-meta">22 min restantes</div>
+              <button class="card-play">▶</button>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:88%"></div></div>
+          </div>
+        </div>
+        <button class="carousel-btn next" aria-label="Siguiente">›</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-logo">CINE<span>STREAM</span></div>
+    <p>© 2025 CineStream. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="movies.js"></script>
+</body>
+</html>

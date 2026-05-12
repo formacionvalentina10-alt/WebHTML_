@@ -1,0 +1,339 @@
+/* =============================================
+   LOGIN.CSS — Estilos exclusivos del login
+   ============================================= */
+
+/* Fondo cinematográfico */
+body {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(229,9,20,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(229,9,20,0.05) 0%, transparent 50%),
+    var(--c-bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Overlay con textura de película */
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Tiras de película decorativas */
+.film-strip {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: rgba(0,0,0,0.4);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.film-strip::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 20px,
+    rgba(255,255,255,0.06) 20px,
+    rgba(255,255,255,0.06) 30px
+  );
+}
+.film-strip.top { top: 0; }
+.film-strip.bottom { bottom: 0; }
+
+/* Header login */
+.login-header {
+  position: relative;
+  z-index: 10;
+  padding: 32px 48px;
+}
+
+/* Main */
+.login-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Tarjeta */
+.login-card {
+  background: rgba(17, 17, 24, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  padding: 52px 48px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--shadow-card), 0 0 0 1px rgba(229,9,20,0.1);
+  animation: slideUp 0.5s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-card h1 {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  letter-spacing: 1px;
+  color: var(--c-white);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--c-muted);
+  font-size: 0.92rem;
+  margin-bottom: 36px;
+  font-weight: 300;
+}
+
+/* Grupos de formulario */
+.form-group {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  margin-bottom: 10px;
+  transition: color var(--transition);
+}
+
+.form-group:focus-within label {
+  color: var(--c-red);
+}
+
+.form-group input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  color: var(--c-text);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all var(--transition);
+}
+
+.form-group input:focus {
+  background: rgba(255,255,255,0.07);
+  border-color: var(--c-red);
+  box-shadow: 0 0 0 3px rgba(229,9,20,0.15);
+}
+
+.form-group input::placeholder {
+  color: rgba(136,136,160,0.5);
+}
+
+/* Botón mostrar contraseña */
+.toggle-password {
+  position: absolute;
+  right: 14px;
+  top: 46px;
+  color: var(--c-muted);
+  padding: 4px;
+  transition: color var(--transition);
+}
+.toggle-password:hover { color: var(--c-text); }
+.toggle-password svg { width: 18px; height: 18px; }
+
+/* Opciones del form */
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  margin-top: -8px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--c-muted);
+  cursor: pointer;
+  user-select: none;
+}
+.checkbox-label input { display: none; }
+
+.checkmark {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--c-border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+.checkbox-label input:checked + .checkmark {
+  background: var(--c-red);
+  border-color: var(--c-red);
+}
+.checkbox-label input:checked + .checkmark::after {
+  content: '✓';
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.forgot {
+  font-size: 0.85rem;
+  color: var(--c-muted);
+  transition: color var(--transition);
+}
+.forgot:hover { color: var(--c-red); }
+
+/* Botón principal */
+.btn-login {
+  width: 100%;
+  background: var(--c-red);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  padding: 15px 24px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+.btn-login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.btn-login:hover {
+  background: var(--c-red-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-red);
+}
+.btn-login:hover::before { opacity: 1; }
+.btn-login:active { transform: translateY(0); }
+
+.btn-icon {
+  font-size: 1.1rem;
+  transition: transform var(--transition);
+}
+.btn-login:hover .btn-icon { transform: translateX(4px); }
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  color: var(--c-muted);
+  font-size: 0.8rem;
+}
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--c-border);
+}
+
+/* Botones sociales */
+.social-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.03);
+  color: var(--c-text);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+.social-btn svg { width: 18px; height: 18px; }
+.social-btn:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.2);
+}
+
+/* Enlace registro */
+.register-link {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--c-muted);
+}
+.register-link a {
+  color: var(--c-red);
+  font-weight: 600;
+  transition: opacity var(--transition);
+}
+.register-link a:hover { opacity: 0.8; }
+
+/* Loading state */
+.btn-login.loading .btn-text::after {
+  content: '...';
+  animation: dots 1s infinite;
+}
+@keyframes dots {
+  0%,20% { content: '.'; }
+  40%,60% { content: '..'; }
+  80%,100% { content: '...'; }
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .login-card {
+    padding: 36px 24px;
+  }
+  .login-header {
+    padding: 20px 24px;
+  }
+}
